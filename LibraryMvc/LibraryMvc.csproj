@@ -8,10 +8,6 @@
 
   <ItemGroup>
     <Folder Include="Views\Home\" />
-    <Folder Include="Views\Books\" />
-    <Folder Include="Views\Members\" />
-    <Folder Include="Views\Loans\" />
-    <Folder Include="Views\ViewModels\" />
   </ItemGroup>
 
 </Project>

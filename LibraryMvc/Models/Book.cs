@@ -19,9 +19,9 @@ namespace LibraryMvc.Models
         public Book(string title, string author)
         {
             if (string.IsNullOrWhiteSpace(title))
-                throw new ArguementException("Title required");
+                throw new ArgumentException("Title required");
             if (string.IsNullOrWhiteSpace(author))
-                throw new ArguementException("author required");
+                throw new ArgumentException("author required");
 
             Id = _nextId++;
             Title= title.Trim();

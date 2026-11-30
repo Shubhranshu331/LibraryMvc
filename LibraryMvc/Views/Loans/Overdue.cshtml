@@ -1,0 +1,38 @@
+﻿@model OverdueViewModel
+@{
+    ViewData["Title"] = "Overdue";
+}
+
+<h1 class="h3">Overdue books <small class="text-muted fs-6">(today: @Model.Today.ToString("dd-MMM-yyyy"))</small></h1>
+
+@if (Model.Rows.Count == 0)
+{
+    <p class="text-muted">No overdue books.</p>
+}
+
+else
+{
+    <table class="table">
+        <thead>
+            <tr><th>Book</th><th>Member</th><th>Due</th><th>Fee so far</th></tr>
+        </thead>
+
+        <tbody>
+            @foreach (var row in Model.Rows)
+            {
+                <tr>
+                    <td>@row.Book.Title</td>
+                    <td>@row.Book.BorrowedBy!.Name</td>
+                    <td>@row.Book.DueDate!.Value.ToString("dd-MMM-yyyy")</td>
+                    <td>Rs @row.Fee.ToString("F2")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<hr />
+<form asp-action="SkipDays" method="post" class="input-group" style="max-width:320px">
+    <input name="days" type="number" value="15" class="form-control" />
+    <button class="btn btn-outline-secondary">Skip days (test)</button>
+</form> 

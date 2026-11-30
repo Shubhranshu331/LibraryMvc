@@ -1,0 +1,63 @@
+﻿
+@model BookListViewModel
+@{
+    ViewData["Title"] = "Books";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 m-0">Books</h1>
+    <a class="btn btn-primary" asp-action="Create">Add book</a>
+</div>
+
+<form method="get" class="input-group mb-3">
+    <input name="q" value="@Model.Query" class="form-control" placeholder="Search title or author"/>
+    <button class="btn btn-outline-secondary">Search</button>
+    <a class="btn btn-outline-secondary" asp-action="Index">Clear</a>
+</form>
+
+@if (Model.Books.Count == 0)
+{
+    <p class="text-muted">No books found.</p>
+}
+else
+{
+    <table class="table align-middle">
+        <thead>
+            <tr><th>ID</th><th>Title</th><th>Author</th><th>Status</th><th></th></tr>
+        </thead>
+        <tbody>
+            @foreach (var book in Model.Books)
+            {
+                <tr>
+                    <td>@book.Id</td>
+                    <td>@book.Title</td>
+                    <td>@book.Author</td>
+                    <td>
+                        @if (book.IsAvailable)
+                        {
+                            <span class="badge bg-success">Available</span>
+                        }
+                        else
+                        {
+                            <span class="badge @(book.IsOverDue(Model.Today) ? "bg-danger" : "bg-warning text-dark")">
+                                @book.BorrowedBy!.Name, due @book.DueDate!.Value.ToString("dd-MMM-yyyy")
+                            </span>
+                        }
+                    </td>
+                    <td class="text-end">
+                        @if (book.IsAvailable)
+                        {
+                            <a class="btn btn-sm btn-outline-primary" asp-controller="Loans" asp-action="Borrow" asp-route-bookId="@book.Id">Borrow</a>
+                        }
+                        else
+                        {
+                            <form asp-controller="Loans" asp-action="Return" asp-route-id="@book.Id" method="post" class="d-inline">
+                                <button class="btn btn-sm btn-outline-secondary">Return</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
