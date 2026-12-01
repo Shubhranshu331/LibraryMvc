@@ -19,4 +19,11 @@ namespace LibraryMvc.ViewModels
         [StringLength(60)]
         public string Author { get; set; } = "";
     }
+
+    public class BookDetailsViewModel
+    {
+        public Book Book { get; set; } = null!;
+        public List<LoanRecord> History { get; set; } = new List<LoanRecord>();
+        public DateTime Today { get; set; }
+    }
 }

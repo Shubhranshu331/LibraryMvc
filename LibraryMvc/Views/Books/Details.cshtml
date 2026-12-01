@@ -1,0 +1,50 @@
+﻿@model BookDetailsViewModel
+@{
+    ViewData["Title"] = Model.Book.Title;
+}
+
+<h1 class="h3 mb-0">@Model.Book.Title</h1>
+<p class="text-muted">by @Model.Book.Author (ID @Model.Book.Id)</p>
+
+<p>
+    Status:
+    @if (Model.Book.IsAvailable)
+    {
+        <span class="badge bg-success">Available</span>
+    }
+    else
+    {
+        <span class="badge @(Model.Book.IsOverDue(Model.Today) ? "bg-danger" : "bg-warning text-dark")">
+            @Model.Book.BorrowedBy!.Name, due @Model.Book.DueDate!.Value.ToString("dd-MMM-yyyy")
+        </span>
+    }
+</p>
+
+<h2 class="h5 mt-4">Loan history</h2>
+
+@if (Model.History.Count == 0)
+{
+    <p class="text-muted">This book has never been borrowed.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr><th>Member</th><th>Borrowed</th><th>Due</th><th>Returned</th><th>Late fee</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model.History)
+            {
+                <tr>
+                    <td>@r.MemberName</td>
+                    <td>@r.BorrowedOn.ToString("dd-MMM-yyyy")</td>
+                    <td>@r.DueDate.ToString("dd-MMM-yyyy")</td>
+                    <td>@(r.ReturnedOn.HasValue ? r.ReturnedOn.Value.ToString("dd-MMM-yyyy") : "Not yet")</td>
+                    <td>@(r.ReturnedOn.HasValue ? "Rs " + r.LateFee.ToString("F2") : "-")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<a class="btn btn-link" asp-action="Index">BAck to books</a>

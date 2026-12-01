@@ -29,6 +29,20 @@ namespace LibraryMvc.Controllers
             return View(model);
         }
 
+        public IActionResult Details(int id)
+        {
+            Book? book = _library.FindBook(id);
+            if (book == null) return NotFound();
+
+            var model = new BookDetailsViewModel
+            {
+                Book = book,
+                History = _library.GetHistory(id),
+                Today = _library.Today
+            };
+            return View(model);
+        }
+
 
         [HttpGet]
         public IActionResult Create() => View(new BookFormViewModel());

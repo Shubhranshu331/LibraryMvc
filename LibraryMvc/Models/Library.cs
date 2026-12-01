@@ -12,6 +12,8 @@ namespace LibraryMvc.Models
         private readonly object _lock = new object();
         private int _skippedDays;
 
+        private readonly List<LoanRecord> _history = new List<LoanRecord>();
+
         public DateTime Today => DateTime.Today.AddDays(_skippedDays);
 
         public IReadOnlyList<Book> Books
@@ -89,6 +91,8 @@ namespace LibraryMvc.Models
                 if (!member.CanBorrow) throw new InvalidOperationException("Member has reached the maximum number of borrowed books.");
                 book.Checkout(member, Today.AddDays(LoanDays));
                 member.AddBook(book);
+
+                _history.Add(new LoanRecord(book.Id, member.Name, Today, book.DueDate!.Value));
             }
         }
 
@@ -113,6 +117,14 @@ namespace LibraryMvc.Models
                 if (book.IsAvailable) throw new InvalidOperationException("Book is not borrowed.");
 
                 decimal fee = CalculateLateFee(book);
+
+                LoanRecord? record = _history.LastOrDefault(r => r.BookId == book.Id && r.ReturnedOn == null);
+                if (record != null)
+                {
+                    record.ReturnedOn = Today;
+                    record.LateFee = fee;
+                }
+
                 book.BorrowedBy!.RemoveBook(book);
                 book.CheckIn();
                 return fee;
@@ -150,6 +162,14 @@ namespace LibraryMvc.Models
                 if (book == null) throw new InvalidOperationException("Book not found.");
 
                 book.Update(title, author);
+            }
+        }
+
+        public List<LoanRecord> GetHistory(int bookId)
+        {
+            lock (_lock)
+            {
+                return _history.Where(r => r.BookId == bookId).Reverse().ToList();
             }
         }
     }
