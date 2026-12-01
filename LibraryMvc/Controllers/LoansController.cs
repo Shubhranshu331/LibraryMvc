@@ -9,7 +9,15 @@ namespace LibraryMvc.Controllers
     {
         private readonly Library _library;
 
-        public LoansController(Library library) => _library = library;
+        //public LoansController(Library library) => _library = library;
+
+        private readonly IWebHostEnvironment _env;
+
+        public LoansController(Library library, IWebHostEnvironment env)
+        {
+            _library = library;
+            _env = env;
+        }
 
         [HttpGet]
         public IActionResult Borrow(int? bookId)
@@ -74,7 +82,17 @@ namespace LibraryMvc.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult SkipDays(int days)
         {
-            _library.Today = _library.Today.AddDays(days);
+            //_library.Today = _library.Today.AddDays(days);
+            if (!_env.IsDevelopment()) return NotFound();
+
+            if (days < 1 || days > 365)
+            {
+                TempData["Error"] = "Days must be between 1 and 365.";
+                return RedirectToAction(nameof(Overdue));
+            }
+            _library.SkipDays(days);
+
+
             TempData["Success"] = $"Today is now {_library.Today:dd-MMM-yyyy}.";
             return RedirectToAction(nameof(Overdue));
         }

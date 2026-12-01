@@ -19,7 +19,7 @@
                 <td>@member.Id</td>
                 <td>@member.Name</td>
                 <td>@member.Borrowed.Count / @Member.MaxBooks</td>
-                <td>@String.Join(",", member.Borrowed.Select(b => b.Title))</td>
+                <td>@String.Join(", ", member.Borrowed.Select(b => b.Title))</td>
             </tr>
         }
     </tbody>

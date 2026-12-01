@@ -1,4 +1,5 @@
 ﻿@model OverdueViewModel
+@inject IWebHostEnvironment Env 
 @{
     ViewData["Title"] = "Overdue";
 }
@@ -32,7 +33,15 @@ else
 }
 
 <hr />
-<form asp-action="SkipDays" method="post" class="input-group" style="max-width:320px">
+@* <form asp-action="SkipDays" method="post" class="input-group" style="max-width:320px">
     <input name="days" type="number" value="15" class="form-control" />
     <button class="btn btn-outline-secondary">Skip days (test)</button>
-</form> 
+</form>  *@
+
+@if (Env.IsDevelopment())
+{
+    <form asp-action="SkipDays" method="post" class="input-group" style="max-width:320px">
+        <input name="days" type="number" value="15" min="1" max="365" class="form-control"/> 
+        <button class="btn btn-outline-secondary">Skip days (test)</button>
+    </form>
+}

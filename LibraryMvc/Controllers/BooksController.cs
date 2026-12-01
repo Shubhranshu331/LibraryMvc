@@ -56,5 +56,21 @@ namespace LibraryMvc.Controllers
                 return View(form);
             }
         }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult Delete(int id)
+        {
+            try
+            {
+                _library.RemoveBook(id);
+                TempData["Success"] = "Book deleted.";
+            }
+            catch (InvalidOperationException ex)
+            {
+                TempData["Error"] = ex.Message;
+            }
+            return RedirectToAction(nameof(Index));
+        }
     }
 }

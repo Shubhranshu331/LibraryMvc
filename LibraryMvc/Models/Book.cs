@@ -1,11 +1,10 @@
-﻿using Microsoft.AspNetCore.Http.Connections;
-using Microsoft.Extensions.Logging.Abstractions;
+﻿
 
 namespace LibraryMvc.Models
 {
     public class Book // have details about the book and the borrower as well 
     {
-        private static int _nextId = 1; // shared counter so every book has its id 
+        private static int _nextId = 0; // shared counter so every book has its id 
         public int Id { get; } // read only as no body can chnage these after book is created
         public string Title { get; } // same as above
         public string Author { get; } // same as above
@@ -23,7 +22,7 @@ namespace LibraryMvc.Models
             if (string.IsNullOrWhiteSpace(author))
                 throw new ArgumentException("author required");
 
-            Id = _nextId++;
+            Id = Interlocked.Increment(ref _nextId);
             Title= title.Trim();
             Author = author.Trim();
         }

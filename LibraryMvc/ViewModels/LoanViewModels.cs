@@ -18,7 +18,7 @@ namespace LibraryMvc.ViewModels
 
     public class OverdueRow
     {
-        public Book Book { get; set; } = null;
+        public Book Book { get; set; } = null!;
         public decimal Fee { get; set; }
     }
 

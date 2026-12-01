@@ -2,7 +2,7 @@
 {
     public class Member
     {
-        private static int _nextId = 1001;
+        private static int _nextId = 1000;
         private readonly List<Book> _borrowed = new List<Book>();
         public const int MaxBooks = 3;
         public int Id { get; }
@@ -13,7 +13,7 @@
         {
             if (string.IsNullOrWhiteSpace(name))
                 throw new ArgumentException("Member name is required.");
-            Id = _nextId++;
+            Id = Interlocked.Increment(ref _nextId);
             Name = name.Trim();
         }
         internal void AddBook(Book book) => _borrowed.Add(book);
