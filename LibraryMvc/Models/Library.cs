@@ -141,6 +141,17 @@ namespace LibraryMvc.Models
                 _books.Remove(book);
             }
         }
+
+        public void UpdateBook(int bookId, string title, string author)
+        {
+            lock (_lock)
+            {
+                Book? book = FindBook(bookId);
+                if (book == null) throw new InvalidOperationException("Book not found.");
+
+                book.Update(title, author);
+            }
+        }
     }
 }
 

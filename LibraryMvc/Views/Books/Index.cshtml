@@ -55,6 +55,9 @@ else
                                 <button class="btn btn-sm btn-outline-secondary">Return</button>
                             </form>
                         }
+
+                        <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@book.Id">Edit</a>
+
                         <form asp-action="Delete" asp-route-id="@book.Id" method="post" class="d-inline" onsubmit="return confirm('Delete this book?');">
                             <button class="btn btn-sm btn-outline-danger">Delete</button>
                         </form>

@@ -37,7 +37,7 @@ namespace LibraryMvc.Controllers
         [ValidateAntiForgeryToken]
 
 
-        public IActionResult Create (BookFormViewModel form)
+        public IActionResult Create(BookFormViewModel form)
         {
             if (!ModelState.IsValid) return View(form);
 
@@ -71,6 +71,39 @@ namespace LibraryMvc.Controllers
                 TempData["Error"] = ex.Message;
             }
             return RedirectToAction(nameof(Index));
+        }
+
+        [HttpGet]
+        public IActionResult Edit(int id)
+        {
+            Book? book = _library.FindBook(id);
+            if (book == null) return NotFound();
+
+            return View(new BookFormViewModel { Title = book.Title, Author = book.Author });
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult Edit(int id, BookFormViewModel form)
+        {
+            if (!ModelState.IsValid) return View(form);
+
+            try
+            {
+                _library.UpdateBook(id, form.Title, form.Author);
+                TempData["Success"] = "Book updated.";
+                return RedirectToAction(nameof(Index));
+            }
+            catch (InvalidOperationException ex)
+            {
+                TempData["Error"] = ex.Message;
+                return RedirectToAction(nameof(Index));
+            }
+            catch (ArgumentException ex)
+            {
+                ModelState.AddModelError("", ex.Message);
+                return View(form);
+            }
         }
     }
 }
