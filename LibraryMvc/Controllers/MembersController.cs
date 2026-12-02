@@ -12,6 +12,20 @@ namespace LibraryMvc.Controllers
 
         public IActionResult Index() => View(_library.Members.ToList());
 
+        public IActionResult Details(int id)
+        {
+            Member? member = _library.FindMember(id);
+            if (member == null) return NotFound();
+
+            var model = new MemberDetailsViewModel
+            {
+                Member = member,
+                History = _library.GetMemberHistory(id),
+                Today = _library.Today
+            };
+            return View(model);
+        }
+
         [HttpGet]
         public IActionResult Create() => View(new MemberFormViewModels());
 

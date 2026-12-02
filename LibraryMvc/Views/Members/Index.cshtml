@@ -17,7 +17,8 @@
         {
             <tr>
                 <td>@member.Id</td>
-                <td>@member.Name</td>
+                @* <td>@member.Name</td> *@
+                <td><a asp-action="Details" asp-route-id="@member.Id">@member.Name</a></td>
                 <td>@member.Borrowed.Count / @Member.MaxBooks</td>
                 <td>@String.Join(", ", member.Borrowed.Select(b => b.Title))</td>
             </tr>

@@ -1,0 +1,63 @@
+﻿@model MemberDetailsViewModel
+@{
+    ViewData["Title"] = Model.Member.Name;
+}
+
+<h1 class="h3 mb-0">@Model.Member.Name</h1>
+<p class="text-muted">
+    ID @Model.Member.Id &middot; Borrowing @Model.Member.Borrowed.Count / @Member.MaxBooks&middot; Total late fees paid: Rs @Model.TotalFees.ToString("F2")
+</p>
+
+<h2 class="h5 mt-4">Currently borrowed</h2>
+@if (Model.Member.Borrowed.Count == 0)
+{
+    <p class="text-muted">No books at the moment.</p>
+}
+else
+{
+    <table class="table">
+        <thead><tr><th>Book</th><th>Due</th><th>Status</th></tr></thead>
+        <tbody>
+            @foreach (var book in Model.Member.Borrowed)
+            {
+                <tr>
+                    <td><a asp-controller="Books" asp-action="Details" asp-route-id="@book.Id">@book.Title</a></td>
+                    <td>@book.DueDate!.Value.ToString("dd-MMM-yyyy")</td>
+                    <td>
+                        <span class="badge @(book.IsOverDue(Model.Today) ? "bg-danger" : "bg-warning text-dark")">
+                            @(book.IsOverDue(Model.Today) ? "Overdue" : "On loan")
+                        </span>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<h2 class="h5 mt-4">Loan history</h2>
+@if (Model.History.Count == 0)
+{
+    <p class="text-muted">This member has not borrowed anything yet.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr><th>Book</th><th>Borrowed</th><th>Due</th><th>Returned</th><th>Late fee</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model.History)
+            {
+                <tr>
+                    <td>@r.BookTitle</td>
+                    <td>@r.BorrowedOn.ToString("dd-MMM-yyyy")</td>
+                    <td>@r.DueDate.ToString("dd-MMM-yyyy")</td>
+                    <td>@(r.ReturnedOn.HasValue ? r.ReturnedOn.Value.ToString("dd-MMM-yyyy") : "Not yet"</td>
+                    <td>@(r.ReturnedOn.HasValue ? "Rs " + r.LateFee.ToString("F2") : "-"</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<a class="btn btn-link" asp-action="Index">Back to members</a>

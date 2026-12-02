@@ -92,7 +92,8 @@ namespace LibraryMvc.Models
                 book.Checkout(member, Today.AddDays(LoanDays));
                 member.AddBook(book);
 
-                _history.Add(new LoanRecord(book.Id, member.Name, Today, book.DueDate!.Value));
+                //_history.Add(new LoanRecord(book.Id, member.Name, Today, book.DueDate!.Value));
+                _history.Add(new LoanRecord(book.Id, book.Title, member.Id, member.Name, Today, book.DueDate!.Value));
             }
         }
 
@@ -170,6 +171,14 @@ namespace LibraryMvc.Models
             lock (_lock)
             {
                 return _history.Where(r => r.BookId == bookId).Reverse().ToList();
+            }
+        }
+
+        public List<LoanRecord> GetMemberHistory(int memberId)
+        {
+            lock (_lock)
+            {
+                return _history.Where(r => r.MemberId == memberId).Reverse().ToList();
             }
         }
     }
